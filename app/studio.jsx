@@ -1,4 +1,5 @@
 "use client";
+import { request } from "./request";
 import {
   ReactFlow,
   Handle,
@@ -58,7 +59,7 @@ function Block({ data, id }) {
             <img
               className="ref"
               alt="雪梦蝶参考帧"
-              src="/snow-reference.webp"
+              src="./snow-reference.webp"
             />
           )}
         </div>
@@ -84,7 +85,7 @@ function Block({ data, id }) {
             loop
             autoPlay
             muted
-            src={"/" + clip + ".mp4"}
+            src={"./" + clip + ".mp4"}
           />
         ) : video && !data.preview ? (
           <div className="output">
@@ -93,7 +94,7 @@ function Block({ data, id }) {
         ) : (
           <img
             draggable={false}
-            src={"/" + (kind === 1 ? "c" : "f") + clip + ".jpg"}
+            src={"./" + (kind === 1 ? "c" : "f") + clip + ".jpg"}
             alt={names[kind]}
           />
         )}
@@ -219,7 +220,7 @@ export default function Studio({
     setStatus("正在保存");
     queue.current = queue.current
       .then(() =>
-        fetch("/api/graph", {
+        request("/api/graph", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body,

@@ -1,4 +1,5 @@
 "use client";
+import { request } from "./request";
 import { useState, useEffect } from "react";
 import {
   House,
@@ -34,7 +35,7 @@ const nav = [
 function Logo() {
   return (
     <strong className="logo">
-      <img src="/purple.svg" alt="" />
+      <img src="./purple.svg" alt="" />
       SayHi<span>TV</span>
     </strong>
   );
@@ -44,7 +45,7 @@ export default function Home() {
   const favoriteKey = user ? "favorites-" + user.id : "favorites";
   useEffect(() => {
     let active = true;
-    fetch("/api/account")
+    request("/api/account")
       .then((r) => r.json())
       .then((data) => {
         if (active) change(data.user);
@@ -74,7 +75,7 @@ export default function Home() {
   useEffect(() => {
     let active = true;
     if (!studio)
-      fetch("/api/graph")
+      request("/api/graph")
         .then((r) => r.json())
         .then((data) => {
           if (active) setProjects(data);
@@ -243,8 +244,8 @@ export default function Home() {
                         loop
                         playsInline
                         preload="none"
-                        src={"/" + i + ".mp4"}
-                        poster={"/c" + i + ".jpg"}
+                        src={"./" + i + ".mp4"}
+                        poster={"./c" + i + ".jpg"}
                       />
                       <span className="duration">
                         <Play size={11} fill="white" />
@@ -271,7 +272,7 @@ export default function Home() {
                       </button>
                     </div>
                     <div className="author">
-                      <img src={"/a" + i + ".jpg"} alt="" />
+                      <img src={"./a" + i + ".jpg"} alt="" />
                       {project ? "我的画布" : item.nickname}
                       <div className="spacer" />
                       <button onClick={() => start(i, 0, project)}>
@@ -327,7 +328,7 @@ export default function Home() {
                   controls
                   autoPlay
                   playsInline
-                  src={"/" + modal + ".mp4"}
+                  src={"./" + modal + ".mp4"}
                 />
                 <footer>
                   <div>

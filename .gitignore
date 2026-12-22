@@ -4,3 +4,6 @@ node_modules/
 sheet*.jpg
 .env*
 *.log
+static-site/out/
+static-site/public/
+static-site/AGENTS.md

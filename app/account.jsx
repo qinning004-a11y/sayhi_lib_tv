@@ -1,3 +1,4 @@
+import { request } from "./request";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -21,7 +22,7 @@ import { plans, welcome, rechargeMs } from "./plans";
 const fmt = (n) => n.toLocaleString("zh-CN");
 const time = (t) => new Date(t).toLocaleString("zh-CN", { hour12: false });
 async function send(data) {
-  const r = await fetch("/api/account", {
+  const r = await request("/api/account", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
@@ -52,12 +53,14 @@ export function Auth({ done }) {
   }
   return (
     <form className="auth" onSubmit={submit}>
-      <img src="/purple.svg" alt="SayHi TV" width="52" />
+      <img src="./purple.svg" alt="SayHi TV" width="52" />
       <h2>{register ? "创建账号" : "登录 SayHi TV"}</h2>
       <p>
-        {register
-          ? "注册后自动登录，无需邮箱验证码"
-          : "登录后继续编辑项目，查看积分和账单"}
+        {process.env.NEXT_PUBLIC_PAGES
+          ? "浏览器本地演示，请用测试邮箱和独立密码"
+          : register
+            ? "注册后自动登录，无需邮箱验证码"
+            : "登录后继续编辑项目，查看积分和账单"}
       </p>
       <label>
         <Mail size={17} />

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "start": "next start",
     "build": "next build",
-    "demo": "next dev -H 127.0.0.1 -p 3016"
+    "demo": "next dev -H 127.0.0.1 -p 3016",
+    "build:pages": "node static-site/build.mjs"
   },
   "keywords": [],
   "author": "",

@@ -1,7 +1,3 @@
-.logo img,
-.auth > img {
-  content: url(/purple.svg);
-}
 .primary {
   background: linear-gradient(120deg, #9962ff, #7640e8);
   color: white;

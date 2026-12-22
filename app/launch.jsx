@@ -75,8 +75,8 @@ function Carousel({ start, preview }) {
     >
       <video
         key={clip}
-        src={"/" + clip + ".mp4"}
-        poster={"/f" + clip + ".jpg"}
+        src={"./" + clip + ".mp4"}
+        poster={"./f" + clip + ".jpg"}
         autoPlay
         muted
         loop
@@ -170,11 +170,11 @@ export default function Launch({ projects, start, preview, go }) {
               {p && i === 1 && projects[0]?.clip === clip ? (
                 <div className="mini">
                   <FileText />
-                  <img src={"/c" + clip + ".jpg"} alt="" />
+                  <img src={"./c" + clip + ".jpg"} alt="" />
                   <Video />
                 </div>
               ) : (
-                <img src={"/f" + clip + ".jpg"} alt="" />
+                <img src={"./f" + clip + ".jpg"} alt="" />
               )}
               <Workflow size={18} />
               <b>{p?.name || ["雪梦蝶", "圣诞夜"][i]}</b>
