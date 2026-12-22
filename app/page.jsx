@@ -9,14 +9,7 @@ import {
   Search,
   Plus,
   Play,
-  ChevronLeft,
-  ChevronRight,
   Workflow,
-  ArrowUpRight,
-  Video,
-  Image as Photo,
-  FileText,
-  Clapperboard,
   X,
   Zap,
   Compass,
@@ -25,6 +18,7 @@ import {
 import clips from "./clips.json";
 import { Auth, Profile, WalletPage } from "./account";
 import { UserRound, Wallet } from "lucide-react";
+import Launch from "./launch";
 import Studio from "./studio";
 
 const types = ["国风", "动画", "国风", "剧情", "动画", "广告", "剧情", "剧情"];
@@ -37,17 +31,10 @@ const nav = [
   ["个人中心", UserRound],
   ["充值", Wallet],
 ];
-const shortcuts = [
-  ["新建画布", Plus, "#abffd7"],
-  ["视频生成", Video, "#96beff"],
-  ["图片生成", Photo, "#c2a5ff"],
-  ["剧本创作", FileText, "#ffbf89"],
-  ["分镜设计", Clapperboard, "#ff98ba"],
-];
 function Logo() {
   return (
     <strong className="logo">
-      <img src="/logo.png" alt="" />
+      <img src="/purple.svg" alt="" />
       SayHi<span>TV</span>
     </strong>
   );
@@ -71,7 +58,6 @@ export default function Home() {
     like(JSON.parse(localStorage.getItem(favoriteKey) || "[]"));
   }, [favoriteKey]);
   const [page, setPage] = useState(0),
-    [slide, setSlide] = useState(0),
     [modal, setModal] = useState(null),
     [studio, open] = useState(null);
   const [projects, setProjects] = useState([]),
@@ -108,12 +94,12 @@ export default function Home() {
     search("");
     window.scrollTo(0, 0);
   }
-  function start(clip, tool = 0, project = null) {
+  function start(clip, tool = 0, project = null, options = {}) {
     setModal(null);
-    open({ clip, tool, project });
+    open({ clip, tool, project, ...options });
   }
   if (studio) return <Studio {...studio} exit={() => open(null)} />;
-  const hero = [0, 1, 2][slide];
+
   const shown =
     page === 1
       ? projects.map((p) => p.clip)
@@ -176,81 +162,7 @@ export default function Home() {
         ) : (
           <>
             {page === 0 && (
-              <>
-                <section
-                  className="hero"
-                  style={{ "--photo": "url(/f" + hero + ".jpg)" }}
-                >
-                  <div className="visual" key={slide} />
-                  <div className="copy">
-                    <div className="eyebrow">
-                      <Workflow size={17} />
-                      精选工作流
-                    </div>
-                    <h1>
-                      {["雪梦蝶", "圣诞夜", "一只虾逃出了中国美术史"][slide]}
-                    </h1>
-                    <p>
-                      {
-                        [
-                          "东方幻想  /  国风美学  /  角色动态",
-                          "冬日童话  /  3D 动画  /  场景叙事",
-                          "传统绘画  /  创意动画  /  风格迁移",
-                        ][slide]
-                      }
-                    </p>
-                    <div className="row">
-                      <button className="primary" onClick={() => start(hero)}>
-                        使用工作流 <ArrowUpRight size={18} />
-                      </button>
-                      <button
-                        className="round"
-                        onClick={() => setModal(hero)}
-                        title="播放短片"
-                      >
-                        <Play fill="white" size={17} />
-                      </button>
-                    </div>
-                  </div>
-                  <div className="pager">
-                    {[0, 1, 2].map((j) => (
-                      <button
-                        key={j}
-                        aria-label={"第" + (j + 1) + "张"}
-                        className={slide === j ? "current" : ""}
-                        onClick={() => setSlide(j)}
-                      />
-                    ))}
-                  </div>
-                  <div className="arrows">
-                    {[ChevronLeft, ChevronRight].map((Icon, j) => (
-                      <button
-                        key={j}
-                        className="round"
-                        aria-label={j ? "下一张" : "上一张"}
-                        onClick={() => setSlide((slide + (j ? 1 : 2)) % 3)}
-                      >
-                        <Icon size={18} />
-                      </button>
-                    ))}
-                  </div>
-                </section>
-                <div className="tools">
-                  {shortcuts.map(([label, Icon, color], i) => (
-                    <button
-                      style={{ "--tint": color }}
-                      key={label}
-                      onClick={() => start(0, i + 1)}
-                    >
-                      <span>
-                        <Icon size={22} />
-                      </span>
-                      {label}
-                      <ArrowUpRight className="hint" size={16} />
-                    </button>
-                  ))}
-                </div>
-              </>
+              <Launch {...{ projects, start, go }} preview={setModal} />
             )}
             <div className="heading">
               <h2>

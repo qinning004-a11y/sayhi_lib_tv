@@ -21,6 +21,7 @@ import {
   Clapperboard,
   RotateCcw,
 } from "lucide-react";
+import { images, videos } from "./models";
 import clips from "./clips.json";
 
 const prompts = [
@@ -33,15 +34,18 @@ const prompts = [
   "窗外樱花盛开，少女推开窗，光影柔和，青春电影色调。",
   "雾中的山村，两位老人走在小路上，自然光，纪实镜头。",
 ];
-const names = ["剧本提示词", "参考图片", "分镜画面", "视频生成"];
+const names = ["剧本提示词", "参考图片", "图片生成", "视频生成"];
 const icons = [FileText, Photo, Clapperboard, Video];
 const Context = createContext(null);
 function Block({ data, id }) {
-  const { progress, run, clip } = useContext(Context);
+  const { progress, run, clip, target, models, choose } = useContext(Context);
   const { updateNodeData } = useReactFlow();
   const { kind } = data,
     Icon = icons[kind];
-  const busy = progress > 0 && progress < 100;
+  const working = target === id && progress > 0;
+  const video = kind === 3,
+    text = kind === 0;
+  const modelType = text ? "image" : "video";
   return (
     <>
       <Handle type="target" position={Position.Left} />
@@ -49,55 +53,85 @@ function Block({ data, id }) {
         <div className="bar">
           <Icon size={17} />
           {names[kind]}
+          <div className="spacer" />
+          {data.reference && (
+            <img
+              className="ref"
+              alt="雪梦蝶参考帧"
+              src="/snow-reference.webp"
+            />
+          )}
         </div>
-        {kind === 0 ? (
+        {working ? (
+          <div className="output">
+            <div>
+              <LoaderCircle className="spin" />
+              {video ? "渲染视频" : "生成图片"} · {progress}%
+              <progress max="100" value={progress} />
+            </div>
+          </div>
+        ) : text ? (
           <textarea
             className="nodrag nowheel"
             placeholder="描述你的创意…"
             value={data.text}
             onChange={(e) => updateNodeData(id, { text: e.target.value })}
           />
-        ) : kind !== 3 ? (
+        ) : video && data.ready ? (
+          <video
+            className="nodrag"
+            controls
+            loop
+            autoPlay
+            muted
+            src={"/" + clip + ".mp4"}
+          />
+        ) : video && !data.preview ? (
+          <div className="output">
+            <div>等待生成视频</div>
+          </div>
+        ) : (
           <img
+            draggable={false}
             src={"/" + (kind === 1 ? "c" : "f") + clip + ".jpg"}
             alt={names[kind]}
           />
-        ) : (
-          <>
-            {progress === 100 ? (
-              <video
-                className="nodrag"
-                controls
-                loop
-                autoPlay
-                muted
-                src={"/" + clip + ".mp4"}
-              />
-            ) : (
-              <div
-                className="output"
-                style={{ backgroundImage: "url(/f" + clip + ".jpg)" }}
-              >
-                {busy ? (
-                  <div>
-                    <LoaderCircle className="spin" />
-                    {progress < 30
-                      ? "解析提示词"
-                      : progress < 65
-                        ? "生成分镜"
-                        : "渲染视频"}{" "}
-                    · {progress}%<progress max="100" value={progress} />
-                  </div>
-                ) : null}
-              </div>
-            )}
-            <div className="bar nodrag">
-              Seedance 2.0 <div className="spacer" />
-              <button className="primary" disabled={busy} onClick={run}>
-                {busy ? "生成中" : progress === 100 ? "重新生成" : "生成视频"}
-              </button>
-            </div>
-          </>
+        )}
+        {(!video || !data.ready) && (
+          <div className="bar nodrag">
+            <select
+              className="nowheel"
+              aria-label={text ? "图片模型" : "视频模型"}
+              value={models[modelType]}
+              onChange={(e) =>
+                choose({ ...models, [modelType]: e.target.value })
+              }
+            >
+              {(text ? images : videos).map((m) => (
+                <option key={m}>{m}</option>
+              ))}
+            </select>
+            <button
+              disabled={!!progress}
+              className="primary"
+              onClick={() => run(id, text ? 2 : 3)}
+            >
+              {working ? "生成中" : text ? "生成图片" : "生成视频"}
+            </button>
+          </div>
+        )}
+        {video && data.ready && (
+          <div className="bar nodrag">
+            {models.video}
+            <div className="spacer" />
+            <button
+              disabled={!!progress}
+              className="primary"
+              onClick={() => run(id, 3)}
+            >
+              重新生成
+            </button>
+          </div>
         )}
       </div>
       <Handle type="source" position={Position.Right} />
@@ -113,40 +147,57 @@ function makeNode(kind, x, y, text = "") {
     data: { kind, text },
   };
 }
-function initial(clip, tool) {
-  const nodes = [
-    makeNode(0, 0, 0, prompts[clip]),
-    makeNode(1, 0, 270),
-    makeNode(2, 405, 135),
-    makeNode(3, 810, 102),
-  ];
-  if (tool === 1) nodes.splice(0, 4, makeNode(0, 0, 0));
-  if (tool === 3) nodes.splice(2, 2, makeNode(2, 405, 135));
-  if (tool === 4) nodes.splice(1);
-  if (tool === 5) nodes.splice(3);
-  const edges = [
-    [0, 2],
-    [1, 2],
-    [2, 3],
-  ]
-    .filter(([a, b]) => nodes[b])
-    .map(([a, b]) => ({
-      id: "e" + a,
-      source: nodes[a].id,
-      target: nodes[b].id,
-    }));
+function initial(clip, tool, idea, mode) {
+  const nodes = [makeNode(0, 0, 0, idea || prompts[clip])];
+  if (!tool || tool === 2 || tool === 5) nodes.push(makeNode(2, 400, 0));
+  if (!tool || tool === 2) {
+    const video = makeNode(3, 800, 0);
+    video.data.preview = true;
+    nodes.push(video);
+  }
+  if (!tool && clip === 0) nodes[0].data.reference = true;
+  const edges = nodes
+    .slice(1)
+    .map((n, i) => ({ id: "e" + i, source: nodes[i].id, target: n.id }));
   return {
     id: crypto.randomUUID(),
-    name: tool
-      ? ["", "未命名画布", "视频生成", "图片生成", "剧本创作", "分镜设计"][tool]
-      : clips[clip].title,
+    name:
+      mode === 1
+        ? "对话创作"
+        : mode === 2
+          ? "代码成片"
+          : tool
+            ? [
+                "",
+                "未命名画布",
+                "视频生成",
+                "图片生成",
+                "剧本创作",
+                "分镜设计",
+              ][tool]
+            : clips[clip].title,
     clip,
     nodes,
     edges,
   };
 }
-export default function Studio({ clip, tool, project, exit }) {
-  const [seed] = useState(() => project || initial(clip, tool));
+export default function Studio({
+  clip,
+  tool,
+  project,
+  exit,
+  idea,
+  model,
+  mode,
+}) {
+  const [seed] = useState(() => project || initial(clip, tool, idea, mode));
+  const [models, choose] = useState(
+    seed.models || {
+      image: images.includes(model) ? model : images[0],
+      video: videos.includes(model) ? model : videos[2],
+    },
+  );
+  const [target, setTarget] = useState("");
   const [name, rename] = useState(seed.name);
   const [nodes, setNodes, onNodesChange] = useNodesState(seed.nodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(seed.edges);
@@ -157,7 +208,14 @@ export default function Studio({ clip, tool, project, exit }) {
     queue = useRef(Promise.resolve());
   const busy = progress > 0 && progress < 100;
   function save() {
-    const body = JSON.stringify({ id: seed.id, name, clip, nodes, edges });
+    const body = JSON.stringify({
+      id: seed.id,
+      name,
+      clip,
+      nodes,
+      edges,
+      models,
+    });
     setStatus("正在保存");
     queue.current = queue.current
       .then(() =>
@@ -177,7 +235,7 @@ export default function Studio({ clip, tool, project, exit }) {
   useEffect(() => {
     const t = setTimeout(save, 380);
     return () => clearTimeout(t);
-  }, [nodes, edges, name]);
+  }, [nodes, edges, name, models]);
   useEffect(() => () => clearInterval(timer.current), []);
   function add(kind) {
     const pos = flow?.screenToFlowPosition({
@@ -199,19 +257,60 @@ export default function Studio({ clip, tool, project, exit }) {
       100,
     );
   }
-  function run() {
+  function run(id, kind) {
     if (busy) return;
-    if (!nodes.some((n) => n.data.kind === 3)) add(3);
+    const source = nodes.find((n) => n.id === id);
+    if (!source) return;
+    const existing =
+      source.data.kind === kind
+        ? source
+        : nodes.find(
+            (n) =>
+              n.data.kind === kind &&
+              edges.some((e) => e.source === id && e.target === n.id),
+          );
+    const out =
+      existing || makeNode(kind, source.position.x + 400, source.position.y);
+    if (!existing) {
+      while (
+        nodes.some(
+          (n) =>
+            Math.abs(n.position.x - out.position.x) < 315 &&
+            Math.abs(n.position.y - out.position.y) < 300,
+        )
+      )
+        out.position.y += 330;
+      setNodes((ns) => [...ns, out]);
+      setEdges((es) => addEdge({ source: id, target: out.id }, es));
+      setTimeout(
+        () => flow?.fitView({ padding: "9%", duration: 420, maxZoom: 1.2 }),
+        90,
+      );
+    }
+    setTarget(out.id);
     setProgress(1);
     let p = 1;
-    timer.current = setInterval(() => {
-      p += 1;
-      setProgress(p);
-      if (p >= 100) clearInterval(timer.current);
-    }, 65);
+    timer.current = setInterval(
+      () => {
+        if (++p >= 100) {
+          clearInterval(timer.current);
+          setNodes((ns) =>
+            ns.map((n) =>
+              n.id === out.id ? { ...n, data: { ...n.data, ready: true } } : n,
+            ),
+          );
+          setProgress(0);
+        } else setProgress(p);
+      },
+      kind === 2 ? 32 : 62,
+    );
   }
+  const last =
+    nodes.find((n) => n.data.kind === 3) ||
+    nodes.find((n) => n.data.kind === 2) ||
+    nodes.at(-1);
   return (
-    <Context.Provider value={{ progress, run, clip }}>
+    <Context.Provider value={{ progress, run, clip, target, models, choose }}>
       <div className="studio">
         <header>
           <button
@@ -240,9 +339,17 @@ export default function Studio({ clip, tool, project, exit }) {
             <RotateCcw size={17} />
             适应画布
           </button>
-          <button className="primary" disabled={busy} onClick={run}>
+          <button
+            className="primary"
+            disabled={busy || !last}
+            onClick={() => run(last.id, last.data.kind === 0 ? 2 : 3)}
+          >
             <Play size={15} fill="currentColor" />
-            {busy ? "生成中 " + progress + "%" : "运行工作流"}
+            {busy
+              ? "生成中 " + progress + "%"
+              : last?.data.kind === 0
+                ? "生成图片"
+                : "运行工作流"}
           </button>
         </header>
         <ReactFlow
@@ -258,7 +365,7 @@ export default function Studio({ clip, tool, project, exit }) {
           onConnect={(c) => setEdges((es) => addEdge(c, es))}
           defaultEdgeOptions={{
             animated: true,
-            style: { stroke: "#81d7b6", strokeWidth: 2 },
+            style: { stroke: "#ac7bff", strokeWidth: 2 },
           }}
           minZoom={0.15}
         >

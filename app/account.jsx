@@ -52,7 +52,7 @@ export function Auth({ done }) {
   }
   return (
     <form className="auth" onSubmit={submit}>
-      <img src="/logo.png" alt="SayHi TV" width="52" />
+      <img src="/purple.svg" alt="SayHi TV" width="52" />
       <h2>{register ? "创建账号" : "登录 SayHi TV"}</h2>
       <p>
         {register

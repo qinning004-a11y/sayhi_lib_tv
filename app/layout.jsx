@@ -1,8 +1,9 @@
 import "@xyflow/react/dist/style.css";
 import "./style.css";
 import "./account.css";
+import "./launch.css";
 export const metadata = {
-  icons: { icon: "/logo.png" },
+  icons: { icon: "/purple.svg" },
   title: "SayHi TV · 视频创作工作台",
 };
 export default function Layout({ children }) {

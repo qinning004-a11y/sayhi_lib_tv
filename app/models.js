@@ -1,0 +1,28 @@
+export const videos = [
+  "Kling 4.5 Preview",
+  "HappyWan",
+  "Seedance 2.6",
+  "PixVerse V7",
+  "Veo 3.1",
+  "Kling 3.0",
+  "Hailuo 2.3",
+  "Wan 2.6",
+  "Runway Gen-4",
+  "Vidu Q3",
+  "Seedance 2.0",
+  "Luma Ray 3",
+];
+export const images = [
+  "Nano Banana Pro",
+  "Seedream 4.5",
+  "GPT Image 2",
+  "Midjourney V7",
+  "FLUX.2 Pro",
+  "Qwen Image",
+  "Ideogram 3",
+  "Imagen 4",
+  "Nano Banana 2",
+  "Recraft V3",
+  "Seedream 5.0",
+  "Z-Image",
+];
