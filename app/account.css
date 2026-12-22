@@ -1,0 +1,495 @@
+header .signin {
+  height: 35px;
+  padding: 0 15px;
+  font-size: 13px;
+}
+header .user,
+.identity .user {
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+aside {
+  max-height: calc(100dvh - 90px);
+  overflow: auto;
+  scrollbar-width: none;
+}
+.account {
+  --purple: #bd9bff;
+  --line: #2b2c32;
+  padding-top: 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+.account > h2,
+.walletTitle h2 {
+  font-size: 26px;
+}
+.account h3 {
+  font-size: 17px;
+  margin: 0 0 18px;
+}
+.account p,
+.auth p,
+.auth > div {
+  color: #a0a1ae;
+  line-height: 1.65;
+  font-size: 13px;
+}
+.walletTitle,
+.walletTitle span,
+.summary,
+.identity,
+.stat span,
+.gain[role] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.walletTitle,
+.summary {
+  justify-content: space-between;
+}
+.walletTitle span,
+.gain,
+.auth > div button {
+  color: var(--mint);
+}
+.box {
+  background: #16171b;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  padding: clamp(20px, 2vw, 34px);
+}
+.packs,
+.methods {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.methods {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.packs {
+  margin-bottom: 32px;
+}
+.packs button,
+.pay button {
+  position: relative;
+  border: 1px solid #313239;
+  background: #1e1f24;
+  border-radius: 13px;
+  padding: 22px;
+  justify-content: flex-start;
+  gap: 14px;
+  font-weight: 600;
+}
+.packs button,
+.stat {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.packs strong,
+.stat strong {
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+.packs em {
+  font:
+    12px "Microsoft YaHei",
+    sans-serif;
+  color: var(--purple);
+  background: #b597fc19;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  margin-left: 5px;
+}
+.packs b {
+  font-size: 21px;
+}
+.packs del {
+  font-weight: 400;
+  font-size: 13px;
+  color: #92939b;
+  margin-left: 12px;
+}
+.account button[aria-pressed="true"] {
+  background: #282333;
+  border-color: #b895ff;
+}
+.account button[aria-pressed="true"] > svg {
+  color: var(--purple);
+  position: absolute;
+  right: 18px;
+  top: 20px;
+}
+.pay button {
+  padding: 17px;
+  font-size: 15px;
+}
+.pay button[aria-pressed="true"] > svg {
+  top: calc(50% - 9px);
+}
+.pay button:disabled {
+  cursor: not-allowed;
+  filter: none;
+  color: #babac5;
+}
+.pay small {
+  margin-left: auto;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.pay i {
+  display: grid;
+  place-items: center;
+  color: white;
+  font: bold 20px sans-serif;
+  background: #1874df;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+.pay button:nth-child(2) i {
+  background: #0b995a;
+}
+.pay button:last-child i {
+  background: #8054cd;
+}
+.summary {
+  border-top: 1px solid var(--line);
+  margin-top: 25px;
+  padding-top: 24px;
+}
+.summary h3 {
+  margin: 0;
+}
+.summary p {
+  margin: 6px 0 0;
+}
+.summary button {
+  background: #8d5ce3;
+  color: white;
+  height: 46px;
+  min-width: 185px;
+}
+.gain[role] {
+  margin-top: 18px;
+}
+.ledger {
+  overflow: auto;
+}
+.account table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+  margin-top: 16px;
+}
+.account th,
+.account td {
+  padding: 16px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.account th {
+  color: #bcbdc7;
+  font-size: 13px;
+}
+.account td small {
+  display: block;
+  margin-top: 6px;
+}
+.account .placeholder {
+  text-align: center;
+  margin: 24px 0 4px;
+}
+.identity {
+  gap: 22px;
+  background:
+    radial-gradient(ellipse at 90% -100%, #503c79, transparent 70%), #19191f;
+}
+.identity .user {
+  width: 68px;
+  height: 68px;
+  font-size: 28px;
+  flex: none;
+}
+.identity div {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.identity p {
+  margin: 6px 0;
+}
+.identity button {
+  margin-left: auto;
+  color: #babac2;
+  flex: none;
+}
+.stat {
+  gap: 15px;
+}
+.stat span:first-child {
+  color: #c6c6d0;
+}
+.stat span:last-child {
+  font-size: 13px;
+  color: var(--mint);
+}
+.auth {
+  width: min(420px, 91vw);
+  padding: 34px;
+  max-height: 90dvh;
+  overflow: auto;
+}
+.auth h2 {
+  margin-top: 12px;
+  font-size: 24px;
+}
+.auth p {
+  margin: 9px 0 22px;
+}
+.auth label {
+  margin: 14px 0;
+  background: #111216;
+  border: 1px solid #35363d;
+  border-radius: 10px;
+  padding: 14px;
+  gap: 10px;
+}
+.auth input {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+}
+.auth label:focus-within {
+  border-color: var(--mint);
+}
+.auth .primary {
+  width: 100%;
+  margin: 8px 0 16px;
+  height: 46px;
+}
+.auth > div {
+  text-align: center;
+}
+.auth [role="alert"],
+.account [role="alert"] {
+  color: #ff9a99;
+  margin: 10px 0;
+}
+@media (min-width: 1900px) {
+  .tools button {
+    height: 90px;
+    font-size: 17px;
+  }
+  .grid,
+  .tools {
+    column-gap: 24px;
+  }
+  .heading {
+    margin-bottom: 25px;
+  }
+  .title {
+    font-size: 17px;
+  }
+  .author {
+    font-size: 14px;
+  }
+  .copy p {
+    font-size: 17px;
+  }
+  .copy .primary {
+    height: 48px;
+    font-size: 16px;
+  }
+  .copy .round {
+    width: 48px;
+    height: 48px;
+  }
+}
+@media (min-width: 801px) and (max-width: 970px) {
+  .pay button {
+    padding: 12px;
+    gap: 7px;
+    font-size: 13px;
+  }
+  .heading {
+    gap: 8px;
+  }
+  .filters button {
+    padding: 7px 10px;
+  }
+}
+@media (max-width: 800px) {
+  aside button {
+    width: 14%;
+    font-size: 11px;
+  }
+  .account {
+    gap: 16px;
+  }
+  .packs,
+  .methods {
+    gap: 10px;
+  }
+  .methods.pay {
+    grid-template-columns: 1fr;
+  }
+  .identity {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .stat {
+    padding: 14px;
+    gap: 9px;
+  }
+  .stat strong {
+    font-size: 23px;
+  }
+  .stat span {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .account table {
+    font-size: 12px;
+  }
+  .account td,
+  .account th {
+    padding: 12px 4px;
+  }
+  .account td small {
+    font-size: 10px;
+  }
+  .summary {
+    flex-wrap: wrap;
+  }
+  .summary button {
+    width: 100%;
+  }
+}
+@media (max-width: 620px) {
+  .packs,
+  .methods {
+    grid-template-columns: 1fr;
+  }
+  .stat {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: center;
+  }
+  .packs button {
+    padding: 15px;
+    gap: 9px;
+  }
+  .packs strong {
+    font-size: 26px;
+  }
+  .logo img {
+    width: 33px;
+    height: 33px;
+    margin-right: 4px;
+  }
+  header .signin {
+    font-size: 12px;
+    padding: 0 9px;
+  }
+  header i,
+  header button[title="使用帮助"] {
+    display: none;
+  }
+  .identity .user {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+  .identity button {
+    margin: 0;
+  }
+  .account .box {
+    padding: 16px;
+  }
+  .credit {
+    padding: 7px 9px;
+  }
+  .account .stat {
+    padding: 13px;
+  }
+  .auth {
+    padding: 24px;
+  }
+  .copy h1 {
+    font-size: clamp(20px, 5vw, 28px);
+  }
+}
+@media (max-width: 385px) {
+  header {
+    padding: 0 8px;
+    gap: 5px;
+  }
+  .logo {
+    font-size: 16px;
+  }
+  .tools button {
+    font-size: 10px;
+  }
+  .author {
+    overflow-wrap: anywhere;
+  }
+  .stat span svg {
+    display: none;
+  }
+  .packs em {
+    font-size: 11px;
+  }
+  .account table {
+    min-width: 280px;
+  }
+}
+.processing {
+  width: min(360px, 90vw);
+  padding: 34px;
+  background: #1b1922;
+  border: 1px solid #494059;
+  border-radius: 20px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 20px 80px #0007;
+}
+.processing::backdrop {
+  background: #07070bbb;
+  backdrop-filter: blur(7px);
+}
+.processing > div {
+  margin: 0 auto 18px;
+  width: 60px;
+  height: 60px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--purple);
+  border-radius: 50%;
+  background: #30263f;
+}
+.processing > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-top-color: var(--purple);
+  border-right-color: var(--purple);
+  border-radius: 50%;
+  animation: rotate 1s linear infinite;
+}
+.processing progress {
+  width: 100%;
+  display: block;
+  accent-color: var(--purple);
+  margin: 20px 0 12px;
+  height: 8px;
+}
